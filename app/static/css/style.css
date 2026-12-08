@@ -1,0 +1,557 @@
+
+/* ==============================
+   Global Styles
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    color: #263238;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   Header
+================================= */
+
+.main-header {
+    background-color: #151b22;
+    color: #9ee1ff;
+    padding: 30px 0;
+}
+
+.main-header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.main-header p {
+    color: #dbe6f2;
+    font-size: 15px;
+}
+
+
+/* ==============================
+   Introduction
+================================= */
+
+.intro-section {
+    padding: 30px 0 20px;
+}
+
+.intro-section h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.intro-section p {
+    color: #596773;
+}
+
+.notice {
+    margin-top: 12px;
+    padding: 12px 15px;
+    background-color: #e8f1fb;
+    border-left: 4px solid #2878bd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   Dashboard Cards
+================================= */
+
+.dashboard-card {
+    background-color: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-card h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+    color: #17365d;
+}
+
+
+/* ==============================
+   Prediction Form
+================================= */
+
+#prediction-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd3dc;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 15px;
+    color: #263238;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #2878bd;
+    box-shadow: 0 0 0 3px rgba(40, 120, 189, 0.12);
+}
+
+.form-group small {
+    margin-top: 5px;
+    color: #6b7785;
+    font-size: 12px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2878bd;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #1d5f99;
+}
+
+button:focus-visible {
+    outline: 3px solid #17365d;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    background-color: #9ba9b5;
+    cursor: not-allowed;
+}
+
+#predict-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-width: 190px;
+}
+
+
+/* ==============================
+   Error Messages
+================================= */
+
+.error-message {
+    color: #c62828;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+
+/* ==============================
+   Prediction Result
+================================= */
+
+#result-placeholder {
+    color: #6b7785;
+}
+
+#prediction-result {
+    padding: 20px;
+    background-color: #edf5fc;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#prediction-result p:first-child {
+    color: #526779;
+    font-weight: 600;
+}
+
+#predicted-sales {
+    margin: 10px 0;
+    color: #176b45;
+    font-size: 36px;
+}
+
+#prediction-details {
+    color: #596773;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   Charts
+================================= */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    margin-bottom: 30px;
+}
+
+.chart-container:last-child {
+    margin-bottom: 0;
+}
+
+.chart-container h3 {
+    margin-bottom: 15px;
+    color: #34495e;
+    font-size: 17px;
+}
+
+
+/* ==============================
+   Prediction History
+================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.secondary-button {
+    background-color: #e9edf2;
+    color: #34495e;
+}
+
+.secondary-button:hover {
+    background-color: #d7dee6;
+}
+
+#empty-history {
+    color: #6b7785;
+    padding: 10px 0;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e9ee;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-details {
+    min-width: 0;
+}
+
+.history-details p {
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.history-details strong {
+    color: #17365d;
+}
+
+.delete-history-button {
+    background-color: #fce8e8;
+    color: #b3261e;
+    padding: 8px 12px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.delete-history-button:hover {
+    background-color: #f5d0d0;
+}
+
+
+/* ==============================
+   Footer
+================================= */
+
+.main-footer {
+    margin-top: 30px;
+    padding: 20px 0;
+    background-color: #17365d;
+    color: #dbe6f2;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   Responsive Design
+================================= */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .main-header {
+        padding: 22px 0;
+    }
+
+    .main-header h1 {
+        font-size: 23px;
+    }
+
+    .intro-section h2 {
+        font-size: 21px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    #prediction-form {
+        grid-template-columns: 1fr;
+    }
+
+    #predict-button {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-item {
+        align-items: flex-start;
+    }
+}
+
+
+/* Header layout */
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.theme-toggle:hover {
+    background-color: white;
+    color: #17365d;
+}
+
+/* Dark theme */
+body.dark-mode {
+    background-color: #121820;
+    color: #e5e7eb;
+}
+
+body.dark-mode .main-header,
+body.dark-mode .main-footer {
+    background-color: #1c242e;
+    color: #4caf50;
+}
+
+body.dark-mode .dashboard-card,
+body.dark-mode .chart-container {
+    background-color: #1e2936;
+    color: #e5e7eb;
+    border-color: #374151;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #111827;
+    color: #f3f4f6;
+    border-color: #4b5563;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus {
+    border-color: #60a5fa;
+}
+
+body.dark-mode .notice {
+    background-color: #26384b;
+    color: #bfdbfe;
+}
+
+body.dark-mode .secondary-button {
+    background-color: #374151;
+    color: #f9fafb;
+}
+
+body.dark-mode .secondary-button:hover {
+    background-color: #4b5563;
+}
+
+body.dark-mode .error-message {
+    color: #fca5a5;
+}
+
+body.dark-mode #result-placeholder,
+body.dark-mode #empty-history,
+body.dark-mode .form-group small {
+    color: #cbd5e1;
+}
+
+/* Dark mode prediction result */
+body.dark-mode #prediction-result {
+    background-color: #263445;
+}
+
+body.dark-mode #prediction-result p:first-child,
+body.dark-mode #prediction-details {
+    color: #cbd5e1;
+}
+
+body.dark-mode #predicted-sales {
+    color: #4ade80;
+}
+
+body.dark-mode .history-item {
+    background-color: #263445;
+    border-color: #374151;
+}
+
+body.dark-mode .theme-toggle {
+    background-color: #e5e7eb;
+    color: #111827;
+    border-color: #e5e7eb;
+}
+
+body.dark-mode .theme-toggle:hover {
+    background-color: #cbd5e1;
+}
+
+
+
+/* Dark mode refinements */
+
+/* Improve section heading contrast */
+body.dark-mode .dashboard-card h2,
+body.dark-mode .dashboard-card h3 {
+    color: #f1f5f9;
+}
+
+/* Make dashboard cards blend more naturally with the page */
+body.dark-mode .dashboard-card {
+    background-color: #19232e;
+    border: 1px solid #263442;
+    box-shadow: 0 2px 8px rgb(0 255 10);
+}
+
+/* Improve general text contrast inside cards */
+body.dark-mode .dashboard-card p,
+body.dark-mode .dashboard-card label {
+    color: #e2e8f0;
+}
+
+/* Keep secondary text slightly muted */
+body.dark-mode .dashboard-card small {
+    color: #aab8c7;
+}
+
+/* Improve chart container consistency */
+body.dark-mode .chart-container {
+    background-color: #19232e;
+    border-color: #263442;
+}
+
+/* Improve the page background */
+body.dark-mode {
+    background-color: #151b22;
+}
+
+
+/* Dark mode: prediction history records */
+body.dark-mode .history-item {
+    background-color: #19232e;
+    color: #e2e8f0;
+    border: 1px solid #344252;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+/* History record headings and text */
+body.dark-mode .history-item h3,
+body.dark-mode .history-item h4,
+body.dark-mode .history-item strong {
+    color: #f1f5f9;
+}
+
+body.dark-mode .history-item p,
+body.dark-mode .history-item span {
+    color: #cbd5e1;
+}
+
+/* Dark mode history delete buttons */
+body.dark-mode .history-item .delete-history-button {
+    color: #b3261e;
+}
+
+
+/* Prevent chart labels and axis titles from being clipped */
+.chart-container {
+    min-height: 480px;
+    padding-bottom: 35px;
+    overflow: visible;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
