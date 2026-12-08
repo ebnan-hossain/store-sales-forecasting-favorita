@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Store Sales Forecasting</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script
+        src="{{ url_for('static', filename='js/main.js') }}"
+        defer
+    ></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div>
+                <h1>Store Sales Forecasting</h1>
+                <p>Sales Prediction Dashboard</p>
+            </div>
+
+            <button type="button" id="theme-toggle" class="theme-toggle">
+                Dark Mode
+            </button>
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- Introduction -->
+        <section class="intro-section">
+            <h2>Sales Forecasting Dashboard</h2>
+
+            <p>
+                Generate sales predictions using historical store,
+                product family, date, and promotion information.
+            </p>
+
+            <p class="notice">
+                Historical demonstration: available forecast dates
+                range from August 16 to August 31, 2017.
+            </p>
+        </section>
+
+
+        <!-- Prediction Form -->
+        <section class="dashboard-card" id="prediction-section">
+
+            <h2>Generate Sales Prediction</h2>
+
+            <form id="prediction-form">
+
+                <div class="form-group">
+                    <label for="store-nbr">Store</label>
+
+                    <select id="store-nbr" name="store_nbr" required>
+                        <option value="">Loading stores...</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="family">Product Family</label>
+
+                    <select id="family" name="family" required>
+                        <option value="">Loading product families...</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="forecast-date">Forecast Date</label>
+
+                    <select
+                        id="forecast-date"
+                        name="forecast_date"
+                        required
+                    >
+                        <option value="">Loading dates...</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="onpromotion">
+                        Promotion Quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="onpromotion"
+                        name="onpromotion"
+                        min="0"
+                        max="646"
+                        step="1"
+                        value="0"
+                        required
+                    >
+
+                    <small>
+                        Enter a whole number between 0 and 646.
+                    </small>
+                </div>
+
+
+                <button type="submit" id="predict-button">
+                    Generate Prediction
+                </button>
+
+            </form>
+
+            <p id="form-error" class="error-message" role="alert"></p>
+
+        </section>
+
+
+        <!-- Prediction Result -->
+        <section
+            class="dashboard-card"
+            id="result-section"
+            aria-live="polite"
+        >
+
+            <h2>Prediction Result</h2>
+
+            <div id="result-placeholder">
+                <p>
+                    Your predicted sales will appear here after
+                    generating a prediction.
+                </p>
+            </div>
+
+            <div id="prediction-result" hidden>
+                <p>Predicted Sales</p>
+
+                <h3 id="predicted-sales">0</h3>
+
+                <p id="prediction-details"></p>
+            </div>
+
+        </section>
+
+
+        <!-- Visualizations -->
+        <section class="dashboard-card" id="visualization-section">
+
+            <h2>Sales Visualizations</h2>
+
+            <div class="chart-container">
+                <h3>Prediction History</h3>
+
+                <canvas id="prediction-chart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Sales Predictions by Product Family</h3>
+
+                <canvas id="family-chart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- Prediction History -->
+        <section class="dashboard-card" id="history-section">
+
+            <div class="section-heading">
+                <h2>Prediction History</h2>
+
+                <button
+                    type="button"
+                    id="clear-history-button"
+                    class="secondary-button"
+                >
+                    Clear All
+                </button>
+            </div>
+
+            <div id="history-container">
+                <p id="empty-history">
+                    No prediction history available yet.
+                    Generate a sales prediction to start building your history.
+                </p>
+
+                <div id="history-list"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>
+                Python-based Store Sales Forecasting (Favorita) | Machine Learning
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
