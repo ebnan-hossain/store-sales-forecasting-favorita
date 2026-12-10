@@ -555,3 +555,60 @@ body.dark-mode .history-item .delete-history-button {
 .chart-container canvas {
     max-width: 100%;
 }
+
+
+/* Fix nested analytics chart containers */
+.chart-container > .chart-container {
+    height: 350px;
+    min-height: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+/* Responsive chart height */
+@media (max-width: 700px) {
+    .chart-container > .chart-container {
+        height: 240px;
+    }
+}
+
+
+/* Give Store-wise Sales Comparison more vertical space */
+#visualization-section > .chart-container:has(#store-comparison-chart) {
+    min-height: 560px;
+}
+
+#visualization-section > .chart-container:has(#store-comparison-chart) > .chart-container {
+    height: 430px;
+}
+
+/* Responsive adjustment */
+@media (max-width: 700px) {
+    #visualization-section > .chart-container:has(#store-comparison-chart) {
+        min-height: 480px;
+    }
+
+    #visualization-section > .chart-container:has(#store-comparison-chart) > .chart-container {
+        height: 360px;
+    }
+}
+
+/* Give All-Families Promotion Analysis more vertical space */
+#visualization-section > .chart-container:has(#all-family-promotion-chart) {
+    min-height: 600px;
+}
+
+#visualization-section > .chart-container:has(#all-family-promotion-chart) > .chart-container {
+    height: 470px;
+}
+
+/* Responsive adjustment */
+@media (max-width: 700px) {
+    #visualization-section > .chart-container:has(#all-family-promotion-chart) {
+        min-height: 520px;
+    }
+
+    #visualization-section > .chart-container:has(#all-family-promotion-chart) > .chart-container {
+        height: 400px;
+    }
+}

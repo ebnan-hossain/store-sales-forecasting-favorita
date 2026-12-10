@@ -70,7 +70,6 @@ async function loadInputOptions() {
         promotionInput.min = options.promotion_min;
         promotionInput.max = options.promotion_max;
 
-
     } catch (error) {
 
         console.error('Input loading error:', error);
@@ -174,21 +173,21 @@ predictionForm.addEventListener('submit', async function (event) {
         predictedSales.textContent = result.predicted_sales.toFixed(4);
 
 
-// Save the prediction in history.
-const historyRecord = {
-    id: Date.now(),
-    store_nbr: storeNbr,
-    family: family,
-    forecast_date: forecastDate,
-    onpromotion: onpromotion,
-    predicted_sales: result.predicted_sales,
-    prediction_date: new Date().toISOString()
-};
+        // Save the prediction in history.
+        const historyRecord = {
+            id: Date.now(),
+            store_nbr: storeNbr,
+            family: family,
+            forecast_date: forecastDate,
+            onpromotion: onpromotion,
+            predicted_sales: result.predicted_sales,
+            prediction_date: new Date().toISOString()
+        };
 
-predictionHistory.push(historyRecord);
+        predictionHistory.push(historyRecord);
 
-saveHistory(predictionHistory);
-renderHistory();
+        saveHistory(predictionHistory);
+        renderHistory();
 
 
         predictionDetails.textContent =
@@ -197,6 +196,13 @@ renderHistory();
 
         resultPlaceholder.hidden = true;
         predictionResult.hidden = false;
+        // Update all analytics charts using the same input values.
+        updateAnalyticsCharts(
+            storeNbr,
+            family,
+            forecastDate,
+            onpromotion
+        );
 
 
     } catch (error) {
@@ -280,14 +286,14 @@ function renderHistory() {
     // Display empty message when no records exist.
     if (predictionHistory.length === 0) {
 
-    emptyHistory.hidden = false;
+        emptyHistory.hidden = false;
 
-    updatePredictionChart();
-    updateFamilyChart();
+        updatePredictionChart();
+        updateFamilyChart();
 
-    return;
+        return;
 
-}
+    }
 
     emptyHistory.hidden = true;
 
@@ -329,26 +335,26 @@ function renderHistory() {
 
         historyItem.appendChild(details);
 
-// Create individual delete button.
-const deleteButton = document.createElement('button');
+        // Create individual delete button.
+        const deleteButton = document.createElement('button');
 
-deleteButton.textContent = 'Delete';
-deleteButton.className = 'delete-history-button';
-deleteButton.type = 'button';
+        deleteButton.textContent = 'Delete';
+        deleteButton.className = 'delete-history-button';
+        deleteButton.type = 'button';
 
-deleteButton.addEventListener('click', function () {
+        deleteButton.addEventListener('click', function () {
 
-    predictionHistory = predictionHistory.filter(
-        item => item.id !== record.id
-    );
+            predictionHistory = predictionHistory.filter(
+                item => item.id !== record.id
+            );
 
-    saveHistory(predictionHistory);
+            saveHistory(predictionHistory);
 
-    renderHistory();
+            renderHistory();
 
-});
+        });
 
-historyItem.appendChild(deleteButton);
+        historyItem.appendChild(deleteButton);
 
 
         historyList.appendChild(historyItem);
@@ -356,9 +362,9 @@ historyItem.appendChild(deleteButton);
     });
 
 
-// Update both charts.
-updatePredictionChart();
-updateFamilyChart();
+    // Update both charts.
+    updatePredictionChart();
+    updateFamilyChart();
 
 }
 
@@ -438,8 +444,8 @@ const predictionChart = new Chart(
                 legend: {
                     labels: {
                         color: getChartTheme().textColor
-                      }
                     }
+                }
             },
 
             scales: {
@@ -451,7 +457,7 @@ const predictionChart = new Chart(
                         color: getChartTheme().textColor
                     },
                     ticks: {
-                         color: getChartTheme().textColor
+                        color: getChartTheme().textColor
                     },
                     grid: {
                         color: getChartTheme().gridColor
@@ -514,7 +520,7 @@ const familyChart = new Chart(
                     },
                     ticks: {
                         color: getChartTheme().textColor
-                     },
+                    },
                     grid: {
                         color: getChartTheme().gridColor
                     },
@@ -532,6 +538,364 @@ const familyChart = new Chart(
     }
 );
 
+// Store-wise sales comparison chart.
+const storeComparisonChart = new Chart(
+    document.getElementById('store-comparison-chart'),
+    {
+        type: 'bar',
+
+        data: {
+            labels: [],
+            datasets: [{
+                label: 'Predicted Sales',
+                data: [],
+                borderWidth: 1
+            }]
+        },
+
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: getChartTheme().textColor
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Predicted Sales',
+                        color: getChartTheme().textColor
+                    },
+                    ticks: {
+                        color: getChartTheme().textColor
+                    },
+                    grid: {
+                        color: getChartTheme().gridColor
+                    }
+                },
+
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Store Number',
+                        color: getChartTheme().textColor
+                    },
+                    ticks: {
+                        color: getChartTheme().textColor
+                    },
+                    grid: {
+                        color: getChartTheme().gridColor
+                    }
+                }
+            }
+        }
+    }
+);
+
+// All-families promotion analysis chart.
+const allFamilyPromotionChart = new Chart(
+    document.getElementById('all-family-promotion-chart'),
+    {
+        type: 'bar',
+
+        data: {
+            labels: [],
+            datasets: []
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                mode: 'nearest',
+                intersect: false
+            },
+
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: {
+                        color: getChartTheme().textColor
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Product Family',
+                        color: getChartTheme().textColor
+                    },
+                    ticks: {
+                        color: getChartTheme().textColor
+                    },
+                    grid: {
+                        color: getChartTheme().gridColor
+                    }
+                },
+
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Change in Predicted Sales',
+                        color: getChartTheme().textColor
+                    },
+                    ticks: {
+                        color: getChartTheme().textColor
+                    },
+                    grid: {
+                        color: getChartTheme().gridColor
+                    }
+                }
+            }
+        }
+    }
+);
+
+// Individual-family promotion analysis chart.
+const individualFamilyPromotionChart = new Chart(
+    document.getElementById('individual-family-promotion-chart'),
+    {
+        type: 'line',
+
+        data: {
+            labels: [],
+            datasets: [{
+                label: 'Predicted Sales',
+                data: [],
+                borderWidth: 2,
+                tension: 0.3,
+                pointRadius: 3
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                mode: 'nearest',
+                intersect: false
+            },
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: getChartTheme().textColor
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Promotion Quantity',
+                        color: getChartTheme().textColor
+                    },
+                    ticks: {
+                        color: getChartTheme().textColor
+                    },
+                    grid: {
+                        color: getChartTheme().gridColor
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Predicted Sales',
+                        color: getChartTheme().textColor
+                    },
+                    ticks: {
+                        color: getChartTheme().textColor
+                    },
+                    grid: {
+                        color: getChartTheme().gridColor
+                    }
+                }
+            }
+        }
+    }
+);
+
+let analyticsRequestId = 0;
+// ==============================
+// Update Analytics Charts
+// ==============================
+
+
+async function updateAnalyticsCharts(
+    storeNbr,
+    family,
+    forecastDate,
+    onpromotion
+) {
+    // Identify the latest analytics request.
+    const requestId = ++analyticsRequestId;
+
+    // Send a POST request to an analytics endpoint.
+    async function fetchAnalytics(url, requestData) {
+
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(requestData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.error || 'Unable to load analytics data.'
+            );
+        }
+
+        return result;
+
+    }
+
+
+    // Prepare the three analytics requests.
+    const requests = await Promise.allSettled([
+
+
+
+        // Store-wise sales comparison.
+        fetchAnalytics('/api/analytics/stores', {
+            family: family,
+            forecast_date: forecastDate,
+            onpromotion: onpromotion,
+            show_all: false
+        }),
+
+        // Promotion analysis across all families.
+        fetchAnalytics('/api/analytics/promotion/all-families', {
+            store_nbr: storeNbr,
+            forecast_date: forecastDate,
+            onpromotion: onpromotion
+        }),
+
+        // Promotion analysis for the selected family.
+        fetchAnalytics('/api/analytics/promotion/individual-family', {
+            store_nbr: storeNbr,
+            family: family,
+            forecast_date: forecastDate,
+            onpromotion: onpromotion
+        })
+
+    ]);
+    // Ignore results if a newer analytics request has started.
+    if (requestId !== analyticsRequestId) {
+        return;
+    }
+
+    // Update Store-wise Sales Comparison.
+    if (requests[0].status === 'fulfilled') {
+
+        const results = requests[0].value.results;
+
+        storeComparisonChart.data.labels = results.map(
+            item => `Store ${item.store_nbr}`
+        );
+
+        storeComparisonChart.data.datasets[0].data = results.map(
+            item => item.predicted_sales
+        );
+
+        storeComparisonChart.update();
+
+    } else {
+
+        console.error(
+            'Store comparison chart error:',
+            requests[0].reason
+        );
+
+    }
+
+
+
+    // All-families Promotion Analysis.
+    if (requests[1].status === 'fulfilled') {
+
+        const results = requests[1].value.results;
+
+        if (results.length > 0) {
+
+            allFamilyPromotionChart.data.labels = results.map(
+                item => item.family
+            );
+
+            allFamilyPromotionChart.data.datasets = [
+                {
+                    label: 'Change in Predicted Sales',
+                    data: results.map(
+                        item => item.sales_change
+                    ),
+                    borderWidth: 1
+                }
+            ];
+
+            allFamilyPromotionChart.update();
+
+        }
+
+    } else {
+
+        console.error(
+            'All-families promotion chart error:',
+            requests[1].reason
+        );
+
+    }
+
+
+    // Individual-family Promotion Analysis.
+    if (requests[2].status === 'fulfilled') {
+
+        const results = requests[2].value.results;
+
+        individualFamilyPromotionChart.data.labels = results.map(
+            item => item.onpromotion
+        );
+
+        individualFamilyPromotionChart.data.datasets[0].label =
+            `${family} — Predicted Sales`;
+
+        individualFamilyPromotionChart.data.datasets[0].data =
+            results.map(item => item.predicted_sales);
+
+        individualFamilyPromotionChart.data.datasets[0].pointRadius =
+            results.map(
+                item => item.onpromotion === onpromotion ? 6 : 3
+            );
+
+        individualFamilyPromotionChart.update();
+
+    } else {
+
+        console.error(
+            'Individual-family promotion chart error:',
+            requests[2].reason
+        );
+
+    }
+
+}
 
 
 // ==============================
@@ -611,24 +975,30 @@ function applyChartTheme() {
 
     const theme = getChartTheme();
 
-    [predictionChart, familyChart].forEach(chart => {
+    [predictionChart,
+        familyChart,
+        storeComparisonChart,
+        allFamilyPromotionChart,
+        individualFamilyPromotionChart].forEach(chart => {
 
-        chart.options.plugins.legend.labels.color = theme.textColor;
-
-        Object.values(chart.options.scales).forEach(scale => {
-
-            scale.ticks.color = theme.textColor;
-            scale.grid.color = theme.gridColor;
-
-            if (scale.title) {
-                scale.title.color = theme.textColor;
+            if (chart.options.plugins.legend) {
+                chart.options.plugins.legend.labels.color = theme.textColor;
             }
 
+            Object.values(chart.options.scales).forEach(scale => {
+
+                scale.ticks.color = theme.textColor;
+                scale.grid.color = theme.gridColor;
+
+                if (scale.title) {
+                    scale.title.color = theme.textColor;
+                }
+
+            });
+
+            chart.update();
+
         });
-
-        chart.update();
-
-    });
 
 }
 // Initialize prediction history and charts.
